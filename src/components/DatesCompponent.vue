@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 let title = ref('')
 let description =ref('')
@@ -7,6 +7,10 @@ let author = ref('')
 let dateStart = ref('')
 let dateEnd = ref('')
 let dateTextStart = ref('')
+
+const displayDate = computed(() => {
+   return dateTextStart.value !==null ? dateTextStart.value : dateStart.value
+}) 
 
 onMounted(async () => {
 const response = await fetch('/src/assets/data.json')
@@ -17,7 +21,7 @@ description.value = data.description
 author.value = data.author
 dateStart.value = data.dateStart
 dateEnd.value = data.dateEnd
-
+dateTextStart.value = data.dateTextStart
 })
 
 
@@ -30,7 +34,7 @@ dateEnd.value = data.dateEnd
 <h1>{{title}}</h1>
 <h2>{{ description }}</h2>
 
-<span>{{ dateStart }}</span>
+<span>{{ displayDate }}</span>
 <br>
 <span>{{ dateEnd }}</span>
 
