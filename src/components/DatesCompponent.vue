@@ -17,6 +17,11 @@ description.value = data.description
 author.value = data.author
 dateStart.value = data.dateStart
 dateEnd.value = data.dateEnd
+dateTextStart.value = data.dateTextStart
+
+if (dateTextStart.value !== null) {
+    dateStart.value = dateTextStart.value
+}
 
 })
 
